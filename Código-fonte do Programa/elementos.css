@@ -1,0 +1,634 @@
+/* paleta de cores para ficar tipo uma lousa bonita */
+:root {
+    --cor-cabecalho: #193A2C;
+    --cor-principal: #214B38;
+    --cor-destaque: #315E48;
+
+    --cor-fundo: #214B38;
+    --cor-texto: #F5F3E9;
+
+    --cor-secundaria: #D8DFD3;
+    --cor-borda: #6F8976;
+
+    --cor-apagador-preto: #292B27;
+    --cor-apagador-marrom: #896344;
+    --cor-giz: #F5F3E9;
+}
+
+/* config da pagina */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+
+/* cabeçalho no topo da pagina */
+header {
+    background-color: var(--cor-cabecalho);
+    color: var(--cor-giz);
+    text-align: center;
+
+    padding: 36px 20px;
+
+    border-bottom: 7px solid var(--cor-apagador-marrom);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.20);
+}
+
+/* titulo do cabecalho */
+header h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+/* letrinha abaixo do cabecalho */
+header p {
+    margin: 0;
+    color: var(--cor-secundaria);
+    font-size: 1rem;
+}
+
+/* cadastro */
+#cadastro {
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 28px;
+
+    background-color: var(--cor-giz);
+    color: var(--cor-principal);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* titulo do cadastro */
+#cadastro h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--cor-principal);
+}
+
+/* organizacao dos campos */
+#formulario-atividade {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* campos individuais | obs: acho que esqueci oq era, vou voltar depois ;) */
+#formulario-atividade div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* identificacao dos campos */
+#formulario-atividade label {
+    font-weight: 600;
+}
+
+/* campos para preencher */
+#formulario-atividade input,
+#formulario-atividade textarea {
+    width: 100%;
+    padding: 11px 12px;
+
+    font: inherit;
+    color: var(--cor-apagador-preto);
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+}
+
+/* campo de descricao */
+#formulario-atividade textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* destaque quando seleciona um campo */
+#formulario-atividade input:focus,
+#formulario-atividade textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(49, 94, 72, 0.15);
+}
+
+/* adicionar atividade */
+#formulario-atividade button {
+    padding: 12px;
+
+    color: var(--cor-giz);
+    background-color: var(--cor-destaque);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* efeito na adição de atividade para dar aquele ngc tlgd */
+#formulario-atividade button:hover {
+    background-color: var(--cor-principal);
+}
+
+/* visualizar as atividades */
+#area-atividades {
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 28px;
+
+    background-color: var(--cor-giz);
+    color: var(--cor-principal);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* titulo para area de atividades */
+#area-atividades h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--cor-principal);
+}
+
+/* descricaozinha da secao */
+#area-atividades > p {
+    color: var(--cor-apagador-preto);
+    margin-bottom: 20px;
+}
+
+/* lista para atividades */
+#lista-atividades {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* mensagem quando nao existem atividades */
+#mensagem-vazia {
+    text-align: center;
+    padding: 25px;
+
+    color: var(--cor-secundaria);
+    background-color: #FFFFFF;
+
+    border: 1px dashed var(--cor-borda);
+    border-radius: 8px;
+}
+
+/* cartao individual de cada atividade */
+.atividade-item {
+    padding: 18px;
+
+    background-color: #FFFFFF;
+    color: var(--cor-apagador-preto);
+
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid var(--cor-destaque);
+    border-radius: 8px;
+}
+
+/* titulo de cada lição */
+.atividade-item h3 {
+    margin: 0 0 8px;
+    color: var(--cor-principal);
+}
+
+/* informacoes da tarefinha */
+.atividade-item p {
+    margin: 5px 0;
+}
+
+/* identificacao do status de como esta a atividade pendente, concluido */
+.atividade-status {
+    display: inline-block;
+    padding: 4px 10px;
+
+    font-size: 0.85rem;
+    font-weight: bold;
+
+    border-radius: 20px;
+}
+
+/* status pendente */
+.atividade-status--pendente {
+    background-color: #F1E2C8;
+    color: #704C24;
+}
+
+/* status concluido */
+.atividade-status--concluida {
+    background-color: #D8E8D9;
+    color: #285C36;
+}
+
+/* responsta para os mobile */
+@media (max-width: 600px) {
+
+    #cadastro,
+    #area-atividades {
+
+        width: auto;
+        max-width: none;
+
+        margin: 20px 14px;
+        padding: 20px;
+    }
+
+}
+
+/* regiao onde fica os filtros */
+#filtros-atividades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+/* botoes dos filtros */
+#filtros-atividades .filtro {
+    padding: 10px 20px;
+
+    background-color: #FFFFFF;
+    color: var(--cor-principal);
+
+    border: 1px solid var(--cor-destaque);
+    border-radius: 7px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* efeito-top ao passar o mouse */
+#filtros-atividades .filtro:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-giz);
+}
+
+/* filtro atualmente selecionado */
+#filtros-atividades .filtro.ativo {
+    background-color: var(--cor-principal);
+    color: var(--cor-giz);
+
+    border-color: var(--cor-principal);
+}
+
+/* destaque de acessibilidade ao navegar pelo teclado */
+#filtros-atividades .filtro:focus-visible {
+    outline: 3px solid var(--cor-apagador-marrom);
+    outline-offset: 3px;
+}
+
+/* area dos botões de ação para apertar né */
+.atividade-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+/* config geral dos "buttons" haha buttons ingles (to entediado) */
+.atividade-acoes button {
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* botao conclusao */
+.botao-concluir {
+    background-color: var(--cor-destaque);
+    color: var(--cor-giz);
+}
+
+.botao-concluir:hover {
+    background-color: var(--cor-principal);
+}
+
+/* butao excloi */
+.botao-excluir {
+    background-color: var(--cor-apagador-marrom);
+    color: var(--cor-giz);
+}
+
+.botao-excluir:hover {
+    background-color: var(--cor-apagador-preto);
+}
+
+/* destaque de acessibilidade dos botao */
+.atividade-acoes button:focus-visible {
+    outline: 3px solid var(--cor-apagador-preto);
+    outline-offset: 3px;
+}
+
+/* destaque quando navega pelo teclado (chique) */
+.botao-concluir:focus-visible {
+    outline: 3px solid var(--cor-apagador-marrom);
+    outline-offset: 3px;
+}
+
+/* controlar as proporcoes do cartao */
+.atividade-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* controlar a quebra de linha da descricao */
+.atividade-descricao {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* config da descrição */
+.atividade-descricao {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* descricao recolhida antes de expandir */
+.atividade-descricao.descricao-recolhida {
+    max-height: 4.5em;
+    overflow: hidden;
+}
+
+/* descricao no modo expansao */
+.atividade-descricao.descricao-expandida {
+    max-height: none;
+    overflow: visible;
+}
+
+/* cabecalho de cada cartao */
+.atividade-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-bottom: 12px;
+    min-width: 0;
+}
+
+/* titulo que está dentro do cabeçalho */
+.atividade-cabecalho h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* posição de status */
+.atividade-cabecalho .atividade-status {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* separaçao da area de açoes (fico esquecendo dessas açoes, vou reler esse codigo mds) */
+.atividade-acoes {
+    padding-top: 10px;
+}
+
+/* botao que expande a descrição */
+.botao-descricao {
+    display: inline;
+
+    padding: 0;
+    margin: 5px 0 12px;
+
+    background: none;
+    color: var(--cor-destaque);
+
+    border: none;
+    border-radius: 0;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+/* efeito quando passa o mouse pelo botaozinho */
+.botao-descricao:hover {
+    background: none;
+    color: var(--cor-principal);
+}
+
+/* destaque quando usa o celular pela navegação legal ihul */
+.botao-descricao:focus-visible {
+    outline: 2px solid var(--cor-apagador-marrom);
+    outline-offset: 3px;
+}
+
+/* oculta o botao quando nao tem descricao ou quando é muitp pequena */
+.botao-descricao[hidden] {
+    display: none;
+}
+
+/* barra de pesquisa (auto-explicativo) */
+#barra-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 24px 0;
+
+    color: var(--cor-principal);
+}
+
+/* label da barra de pesquisa */
+#barra-pesquisa label {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* lugar para pesquisar as pesquisas */
+#barra-pesquisa input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--cor-apagador-preto);
+
+    background-color: #FFFFFF;
+
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 10px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* texto para orientação */
+#barra-pesquisa input::placeholder {
+    color: #849087;
+}
+
+/* efeito de passar o mouse (hover duuh leonardo) */
+#barra-pesquisa input:hover {
+    border-color: var(--cor-destaque);
+}
+
+/* destaque ao selecionar a pesquisa bonito */
+#barra-pesquisa input:focus {
+    outline: none;
+
+    border-color: var(--cor-destaque);
+
+    box-shadow: 0 0 0 3px rgba(49, 94, 72, 0.18);
+}
+
+/* fundo que escurece na janelinha aberta */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* ocultar o pop-up quando fechado */
+.modal-overlay[hidden] {
+    display: none;
+}
+
+/* caixa do pop-up */
+.modal-conteudo {
+    width: min(100%, 440px);
+    padding: 25px;
+
+    background-color: var(--cor-giz);
+    color: var(--cor-apagador-preto);
+
+    border: 2px solid var(--cor-apagador-marrom);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* titulo do pop-up */
+.modal-conteudo h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+
+    color: var(--cor-principal);
+}
+
+/* area de botao */
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* configuração geral dos botao */
+.modal-acoes button {
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* Botao de cancelamento */
+#cancelar-exclusao {
+    background-color: var(--cor-destaque);
+    color: var(--cor-giz);
+
+    border: none;
+}
+
+#cancelar-exclusao:hover {
+    background-color: var(--cor-principal);
+}
+
+/* botão que pede confirmação de exclusao */
+#confirmar-exclusao {
+    background-color: var(--cor-apagador-marrom);
+    color: var(--cor-giz);
+}
+
+#confirmar-exclusao:hover {
+    background-color: var(--cor-apagador-preto);
+}
+
+/* destaque ao navegar pelo teclado */
+.modal-acoes button:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+/* ajustes para dispositivos moveis */
+@media (max-width: 480px) {
+
+    .modal-conteudo {
+        padding: 20px;
+    }
+
+    .modal-acoes button {
+        flex: 1;
+    }
+
+}

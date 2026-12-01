@@ -1,0 +1,159 @@
+<!-- codigo usado para criar a estrutura basica -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organizador Acadêmico</title>
+
+    <!-- conexao com o codigo em CSS -->
+    <link rel="stylesheet" href="elementos.css">
+
+    <!-- conexão com o codigo em java -->
+    <script src="codigo.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- cabecalho do programa que exibe "organizador academico" -->
+    <header>
+
+        <h1>Organizador Acadêmico</h1>
+
+        <p>Organize seus trabalhos, atividades e prazos acadêmicos.</p>
+
+    </header>
+
+    <!-- formulario de cadastro -->
+<section id="cadastro">
+
+    <h2>Cadastre a sua atividade</h2>
+
+    <form id="formulario-atividade">
+
+        <!-- nome da atividade -->
+        <div>
+            <label for="nome-atividade">Nome da atividade:</label>
+            <input type="text" id="nome-atividade" name="nome" placeholder="Digite o nome da atividade..." required>
+        </div>
+
+        <!-- disciplina -->
+        <div>
+            <label for="disciplina">Disciplina:</label>
+            <input type="text" id="disciplina" name="disciplina" placeholder="Digite a disciplina..." required>
+        </div>
+
+        <!-- data de entrega -->
+        <div>
+            <label for="data-entrega">Data de entrega:</label>
+            <input type="date" id="data-entrega" name="data" required>
+        </div>
+
+        <!-- descricao -->
+        <div>
+            <label for="descricao">Descrição (opcional):</label>
+            <textarea
+    id="descricao"
+    name="descricao"
+    placeholder="Adicione informações sobre a atividade..."
+    maxlength="250"
+    aria-describedby="contador-descricao"
+></textarea>
+
+<small id="contador-descricao">0/250 caracteres</small>
+        </div>
+
+        <!-- botao de cadastro -->
+        <button type="submit">Adicionar atividade</button>
+
+    </form>
+
+</section>
+
+<section id="area-atividades">
+
+    <h2>Minhas atividades</h2>
+
+    <p>Acompanhe seus trabalhos e atividades.</p>
+
+    <!-- Barra de pesquisa -->
+<div id="barra-pesquisa">
+
+    <label for="pesquisa-atividades">
+        Pesquisar atividades:
+    </label>
+
+    <input
+        type="search"
+        id="pesquisa-atividades"
+        placeholder="Pesquisar por atividade ou disciplina..."
+        autocomplete="off"
+    >
+
+</div>
+
+    <!-- filtros de atividades -->
+    <div id="filtros-atividades">
+
+        <button type="button" class="filtro" data-filtro="todas">
+            Todas
+        </button>
+
+        <button type="button" class="filtro" data-filtro="pendentes">
+            Pendentes
+        </button>
+
+        <button type="button" class="filtro" data-filtro="concluidas">
+            Concluídas
+        </button>
+
+    </div>
+
+    <!-- lista de atividades cadastradas -->
+    <div id="lista-atividades">
+
+        <p id="mensagem-vazia">Nenhuma atividade cadastrada.</p>
+
+    </div>
+
+</section>
+
+<!-- Pop-up de confirmação de exclusão -->
+<div id="modal-confirmacao" class="modal-overlay" hidden aria-hidden="true">
+
+    <div class="modal-conteudo"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-modal"
+         aria-describedby="mensagem-modal">
+
+        <h2 id="titulo-modal">Excluir atividade?</h2>
+
+        <p id="mensagem-modal">
+            Tem certeza de que deseja excluir esta atividade?
+            Essa ação não poderá ser desfeita.
+        </p>
+
+        <div class="modal-acoes">
+
+            <button type="button" id="cancelar-exclusao">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmar-exclusao">
+                Excluir atividade
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
